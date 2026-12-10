@@ -14,7 +14,7 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
     >
       <Tilt max={7} className="group h-full rounded-xl">
         <div className="flex h-full flex-col overflow-hidden rounded-xl bg-ink-2 ring-1 ring-white/10 transition duration-500 group-hover:ring-crimson-2/60">
-          <div className="relative aspect-video overflow-hidden">
+          <div className="shine relative aspect-video overflow-hidden">
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-cine)] group-hover:scale-110">
               <PosterBackdrop palette={episode.palette}>
                 <span className="absolute -bottom-6 right-2 font-display text-[7.5rem] leading-none text-white/[0.09]">{ep}</span>

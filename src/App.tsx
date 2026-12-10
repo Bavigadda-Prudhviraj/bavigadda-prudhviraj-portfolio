@@ -18,7 +18,9 @@ import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
 import FloatingHire from './components/FloatingHire';
+import ScrollProgress from './components/ScrollProgress';
 import { EASE } from './components/fx';
+import { playIntroSting } from './audio/soundtrack';
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
@@ -66,6 +68,12 @@ function Series() {
     return unlock;
   }, [stage, lock, unlock]);
 
+  // PLAY on the opening titles is a click, so sound is allowed: the one "ta-dum" sting of the site.
+  const finishOpening = useCallback(() => {
+    playIntroSting();
+    setStage('profiles');
+  }, []);
+
   const pickProfile = useCallback(
     (id: ProfileId) => {
       setProfileId(id);
@@ -111,9 +119,10 @@ function Series() {
     <LayoutGroup>
       <div className="grain" aria-hidden />
       <CustomCursor />
+      {stage === 'home' && <ScrollProgress />}
 
       <AnimatePresence>
-        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage('profiles')} />}
+        {stage === 'opening' && <OpeningSequence key="opening" onDone={finishOpening} />}
         {stage === 'profiles' && <ProfileSelector key="profiles" onPick={pickProfile} />}
       </AnimatePresence>
 

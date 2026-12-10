@@ -142,7 +142,39 @@ a:focus-visible {
   animation: shimmer 6s linear infinite;
 }
 
+/* Light sweep that glides across a card on hover */
+/* Put it on an element that is already relative + overflow-hidden. */
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 47%, rgba(255, 255, 255, 0.05) 53%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform 0.95s var(--ease-cine);
+}
+.shine:hover::after,
+.group:hover .shine::after {
+  transform: translateX(130%);
+}
+
+/* Soft breathing glow for the Top 10 numerals */
+@keyframes rank-breathe {
+  0%, 100% { text-shadow: 0 0 0 rgba(255, 61, 90, 0); }
+  50% { text-shadow: 0 0 28px rgba(255, 61, 90, 0.35); }
+}
+.group:hover .rank-glow {
+  animation: rank-breathe 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .shine::after {
+    display: none;
+  }
+  .group:hover .rank-glow {
+    animation: none !important;
+  }
   .grain,
   .light-streak,
   .shimmer-text {

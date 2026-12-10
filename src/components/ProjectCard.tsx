@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
             }
           }}
           aria-label={`Open ${project.title}`}
-          className="focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 ease-[var(--ease-cine)] group-hover:-translate-y-2 group-hover:ring-[color:var(--accent)] group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_-20px_var(--accent)] group-focus-visible:-translate-y-2 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
+          className="shine focus-ring relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 ease-[var(--ease-cine)] group-hover:-translate-y-2 group-hover:ring-[color:var(--accent)] group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_-20px_var(--accent)] group-focus-visible:-translate-y-2 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
           style={{ ['--accent' as string]: `${project.palette.accent}99` }}
         >
           <motion.div layoutId={`art-${project.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
